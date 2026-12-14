@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kycker | The Complete Artist Development Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .hero-bg { background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)), url('images/bg-with-grad.jpg.jpeg'); background-size: cover; background-position: center; }
+    .gradient-text { background: linear-gradient(90deg, #a855f7, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #a855f7; outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-gray-950 text-white font-sans">
+  <!-- Header -->
+  <header class="fixed w-full z-50 bg-gray-950/90 backdrop-blur border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-3 z-10">
+          <img src="images/new-logo.png" alt="Kycker" class="h-10 w-auto">
+          <span class="text-2xl font-bold tracking-tight">KYCKER</span>
+        </a>
+        <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 items-center">
+          <a href="index.html" class="hover:text-purple-400 transition">Home</a>
+          <a href="services.html" class="hover:text-purple-400 transition">Services</a>
+          <a href="pricing.html" class="hover:text-purple-400 transition">Pricing</a>
+          <a href="about.html" class="hover:text-purple-400 transition">About</a>
+          <a href="partners.html" class="hover:text-purple-400 transition">Partners</a>
+        </nav>
+        <a href="https://app.kycker.net/Account/Login" class="hidden md:inline-block bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full text-sm font-medium transition z-10">Join Free</a>
+        <button class="md:hidden"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section class="hero-bg min-h-screen flex items-center pt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-6">The Complete <span class="gradient-text">Artist Development</span> Platform</h1>
+      <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">Empowering independent artists everywhere. Release your music globally, maximise revenue streams, protect your rights and build your career.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://app.kycker.net/Account/Login" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition">Join Now For Free</a>
+        <a href="services.html" class="border border-white/30 hover:bg-white/10 px-8 py-4 rounded-full text-lg font-semibold transition">Explore Services</a>
+      </div>
+    </div>
+  </section>
+  <footer class="bg-gray-900 border-t border-gray-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-gray-300">
+      <p>&copy; 2026 Kycker. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
