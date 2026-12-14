@@ -45,9 +45,10 @@
     </div>
   </header>
 
-  <!-- Hero with auto-rotating backgrounds -->
-  <section class="hero-bg min-h-screen flex items-center pt-16 relative" id="hero">
-    <div class="absolute inset-0 bg-black/40"></div>
+  <!-- Hero with auto-rotating images -->
+  <section class="min-h-screen flex items-center pt-16 relative overflow-hidden" id="hero">
+    <img id="heroImg" src="images/Hotbox-Live-6-Large-e1733383557939.jpeg" alt="" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/50"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
       <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">THE COMPLETE ARTIST DEVELOPMENT PLATFORM</h1>
       <p class="text-lg md:text-xl text-gray-100 mb-4 max-w-3xl mx-auto">Empowering independent artists everywhere...</p>
@@ -62,17 +63,14 @@
       'images/lozenge-web-12-Large.jpeg',
       'images/lozenge-web-27.jpeg',
       'images/Life-Aquatic-Band-resized.jpg.jpeg',
-      'images/key-artist.jpg.jpeg',
-      'images/bg-with-grad.jpg.jpeg'
+      'images/key-artist.jpg.jpeg'
     ];
     let current = 0;
-    const hero = document.getElementById('hero');
-    function setHeroBg() {
-      hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.65)), url('${heroImages[current]}')`;
+    const heroImg = document.getElementById('heroImg');
+    setInterval(() => {
       current = (current + 1) % heroImages.length;
-    }
-    setHeroBg();
-    setInterval(setHeroBg, 4500);
+      heroImg.src = heroImages[current];
+    }, 4500);
   </script>
 
   <!-- Features with images -->
