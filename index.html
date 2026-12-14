@@ -7,7 +7,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    .hero-bg { background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)), url('images/bg-with-grad.jpg.jpeg'); background-size: cover; background-position: center; }
+    .hero-bg { 
+      background-size: cover; 
+      background-position: center; 
+      transition: background-image 0.8s ease-in-out;
+    }
     .gradient-text { background: linear-gradient(90deg, #06b6d4, #facc15); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     a:focus-visible, button:focus-visible { outline: 2px solid #a855f7; outline-offset: 2px; }
   </style>
@@ -40,17 +44,34 @@
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero-bg min-h-screen flex items-center pt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h1 class="text-5xl md:text-7xl font-extrabold mb-6">The Complete <span class="gradient-text">Artist Development</span> Platform</h1>
-      <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">Empowering independent artists everywhere. Release your music globally, maximise revenue streams, protect your rights and build your career.</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="https://app.kycker.net/Account/Login" class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-8 py-4 rounded-full text-lg font-semibold transition">Join Now For Free</a>
-        <a href="services.html" class="border border-white/30 hover:bg-white/10 px-8 py-4 rounded-full text-lg font-semibold transition">Explore Services</a>
-      </div>
+  <!-- Hero with auto-rotating backgrounds -->
+  <section class="hero-bg min-h-screen flex items-center pt-16 relative" id="hero">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">THE COMPLETE ARTIST DEVELOPMENT PLATFORM</h1>
+      <p class="text-lg md:text-xl text-gray-100 mb-4 max-w-3xl mx-auto">Empowering independent artists everywhere...</p>
+      <p class="text-base md:text-lg text-gray-200 mb-10 max-w-3xl mx-auto">Release your music globally, maximise revenue streams, protect your rights and build your career.</p>
+      <a href="https://app.kycker.net/Account/Login" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold px-8 py-4 rounded-full text-lg transition">JOIN NOW FOR FREE</a>
     </div>
   </section>
+
+  <script>
+    const heroImages = [
+      'images/bg-with-grad.jpg.jpeg',
+      'images/Hotbox-Live-6-Large-e1733383557939.jpeg',
+      'images/lozenge-web-15.jpg.jpeg',
+      'images/key-artist.jpg.jpeg',
+      'images/tramlines.jpg'
+    ];
+    let current = 0;
+    const hero = document.getElementById('hero');
+    function setHeroBg() {
+      hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.65)), url('${heroImages[current]}')`;
+      current = (current + 1) % heroImages.length;
+    }
+    setHeroBg();
+    setInterval(setHeroBg, 4500);
+  </script>
 
   <!-- Features with images -->
   <section class="py-20 bg-gray-900">
